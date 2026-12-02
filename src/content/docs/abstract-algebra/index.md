@@ -7,8 +7,12 @@ sidebar:
 
 Short, precise definitions to point back to from the other sections.
 
-- **Structures** — [groups](structures/group/), [fields](structures/field/), and
-  (later) rings, vector spaces, polynomial rings.
+- [Group](group/definition/)
+- [Ring](ring/definition/)
+- [Integral Domain](integral-domain/definition/)
+- [Field](field/definition/)
+- [Vector Space](vector-space/definition/)
+- [References](references/)
 
 Each page follows the same shape: **definition**, **examples**,
 **non-examples**, **basic facts**, then **where it shows up** in cryptography.

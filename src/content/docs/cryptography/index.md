@@ -5,12 +5,10 @@ sidebar:
   label: Overview
 ---
 
-These notes start from the assumptions everything rests on and work up to
-the protocols built on top of them.
-
-- **Foundations** — the groups we compute in, hardness assumptions, hash functions.
-- **Commitments** — binding a value now, revealing it later.
-- **Signatures** — Schnorr first, then signatures that aggregate.
+- **Signature Schemes**
+- **SNARKs** — [Spartan](snarks/spartan/)
+- **PCSs** — [Ligerito](pcs/ligerito/)
+- **zkVMs** — [Magnetar](zkvms/magnetar/)
 
 For the underlying definitions (groups, fields, …) see
 [Abstract Algebra](../abstract-algebra/).
