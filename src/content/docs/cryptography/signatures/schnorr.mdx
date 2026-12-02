@@ -1,0 +1,62 @@
+---
+title: Schnorr signatures
+description: From an identification protocol to a signature via Fiat–Shamir.
+---
+
+import Figure from '@/components/Figure.astro';
+
+Schnorr signatures start life as an interactive proof that you know a
+[discrete logarithm](../../foundations/discrete-log/), and become a signature
+once the verifier's randomness is replaced by a hash.
+
+## Setup
+
+Let $\mathbb{G} = \langle g \rangle$ have prime order $q$. The secret key is
+$x \xleftarrow{\$} \mathbb{Z}_q$ and the public key is $X = g^{x}$.
+
+## The identification protocol
+
+<Figure
+  src="/diagrams/schnorr-protocol.svg"
+  alt="Prover sends R, verifier sends challenge c, prover answers s"
+  caption="Three moves: commit, challenge, respond."
+  width="560px"
+/>
+
+1. The prover samples $r \xleftarrow{\$} \mathbb{Z}_q$ and sends $R = g^{r}$.
+2. The verifier sends a random challenge $c \in \mathbb{Z}_q$.
+3. The prover answers $s = r + c\,x \bmod q$.
+
+The verifier accepts if and only if
+
+$$
+g^{s} \stackrel{?}{=} R \cdot X^{c}.
+$$
+
+**Correctness.** $g^{s} = g^{r + cx} = g^{r} \cdot (g^{x})^{c} = R \cdot X^{c}$.
+
+## Fiat–Shamir
+
+:::tip[From proof to signature]
+Replace the verifier's random challenge with a hash of the transcript and the
+message:
+
+$$
+c = H(R \,\|\, X \,\|\, m), \qquad \sigma = (R, s).
+$$
+:::
+
+Anyone can now recompute $c$ and run the same check, so no interaction is
+needed.
+
+## In Lean
+
+The verification equation is a one-line statement you can later prove
+formally (see [Formal Verification](../../../formal-verification/)):
+
+```lean
+theorem schnorr_correct {G : Type*} [Monoid G]
+    (g : G) (x r c : ℕ) :
+    g ^ (r + c * x) = g ^ r * (g ^ x) ^ c := by
+  rw [pow_add, ← pow_mul, mul_comm x c]
+```

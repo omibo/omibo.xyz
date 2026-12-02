@@ -1,0 +1,30 @@
+---
+title: omibo.xyz
+description: Notes on cryptography and formal verification.
+template: splash
+hero:
+  tagline: Things I learn about cryptography and formal verification, written up so they're easier to learn the second time.
+  actions:
+    - text: Cryptography
+      link: cryptography/
+      icon: right-arrow
+    - text: Formal Verification
+      link: formal-verification/
+      variant: minimal
+      icon: right-arrow
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard
+    title="Cryptography"
+    description="Groups and hardness assumptions, signatures, and proof systems — with the math written out."
+    href="cryptography/"
+  />
+  <LinkCard
+    title="Formal Verification"
+    description="Lean 4 from the basics, and machine-checked proofs about cryptographic code."
+    href="formal-verification/"
+  />
+</CardGrid>
