@@ -1,0 +1,81 @@
+---
+/**
+ * Links to the site's top-level sections, with the current one highlighted.
+ * Used as tabs in the top bar and as a switcher at the top of the mobile sidebar.
+ */
+import { sections } from '../sections.mjs';
+
+interface Props {
+  variant?: 'tabs' | 'list';
+}
+
+const { variant = 'tabs' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const items = sections.map((s) => {
+  const href = `${base}${s.link}`;
+  return { label: s.label, href, current: path.startsWith(href) };
+});
+---
+
+<nav class:list={['section-nav', variant]} aria-label="Sections">
+  {
+    items.map((item) => (
+      <a href={item.href} aria-current={item.current ? 'true' : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .section-nav {
+    display: flex;
+    font-size: var(--sl-text-sm);
+  }
+  .section-nav a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 0.375rem;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  .section-nav a:hover {
+    color: var(--sl-color-white);
+  }
+  .section-nav a[aria-current='true'] {
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+
+  /* Top bar */
+  .tabs {
+    gap: 0.25rem;
+    align-items: center;
+  }
+  .tabs a {
+    padding: 0.35rem 0.65rem;
+  }
+  .tabs a[aria-current='true'] {
+    background: var(--omb-accent-tint);
+    color: var(--sl-color-accent-high);
+  }
+
+  /* Mobile sidebar */
+  .list {
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+  .list a {
+    padding: 0.4rem 0.5rem;
+    font-size: var(--sl-text-base);
+  }
+  .list a[aria-current='true'] {
+    background: var(--omb-accent-tint);
+    color: var(--sl-color-accent-high);
+  }
+</style>

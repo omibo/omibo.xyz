@@ -1,0 +1,19 @@
+---
+// Top bar: section tabs, then the usual social icons (GitHub).
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import SectionNav from '../SectionNav.astro';
+---
+
+<div class="header-sections"><SectionNav variant="tabs" /></div>
+<Default />
+
+<style>
+  .header-sections {
+    margin-inline-end: 0.5rem;
+  }
+  /* The same component is reused in the mobile menu footer; the mobile
+     sidebar already has its own section switcher, so hide it there. */
+  :global(.mobile-preferences) .header-sections {
+    display: none;
+  }
+</style>

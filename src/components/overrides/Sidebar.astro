@@ -1,0 +1,18 @@
+---
+// Sidebar: a section switcher (mobile only, since desktop has tabs in the
+// top bar), then Starlight's normal sidebar for the current section.
+// Overriding Sidebar also replaces starlight-sidebar-topics' own topic list.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import SectionNav from '../SectionNav.astro';
+---
+
+<div class="mobile-sections"><SectionNav variant="list" /></div>
+<Default><slot /></Default>
+
+<style>
+  @media (min-width: 50rem) {
+    .mobile-sections {
+      display: none;
+    }
+  }
+</style>

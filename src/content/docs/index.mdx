@@ -1,30 +1,32 @@
 ---
 title: omibo.xyz
-description: Notes on cryptography and formal verification.
+description: Notes on cryptography, abstract algebra, and formal verification.
 template: splash
 hero:
-  tagline: Things I learn about cryptography and formal verification, written up so they're easier to learn the second time.
-  actions:
-    - text: Cryptography
-      link: cryptography/
-      icon: right-arrow
-    - text: Formal Verification
-      link: formal-verification/
-      variant: minimal
-      icon: right-arrow
+  title: Notes on cryptography, written to be learned twice.
+  tagline: What I learn about cryptography, the algebra under it, and how to prove it correct, with the math written out.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+{/* Links are built from the site's base path (/omibo.xyz now, / later),
+    so they keep working after the move to the omibo.xyz domain. */}
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 <CardGrid>
   <LinkCard
     title="Cryptography"
-    description="Groups and hardness assumptions, signatures, and proof systems — with the math written out."
-    href="cryptography/"
+    description="Hardness assumptions, commitments, and signatures."
+    href={`${base}/cryptography/`}
+  />
+  <LinkCard
+    title="Abstract Algebra"
+    description="Groups, fields, and the structures everything else is built on."
+    href={`${base}/abstract-algebra/`}
   />
   <LinkCard
     title="Formal Verification"
-    description="Lean 4 from the basics, and machine-checked proofs about cryptographic code."
-    href="formal-verification/"
+    description="Lean 4 from the basics to machine-checked crypto proofs."
+    href={`${base}/formal-verification/`}
   />
 </CardGrid>

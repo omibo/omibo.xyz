@@ -1,6 +1,6 @@
 # omibo.xyz
 
-Notes on cryptography and formal verification, built with
+Notes on cryptography, abstract algebra, and formal verification, built with
 [Astro](https://astro.build) + [Starlight](https://starlight.astro.build).
 
 Live at **https://omibo.github.io/omibo.xyz/** (later: https://omibo.xyz).
@@ -18,28 +18,30 @@ npm run build    # optional: the same build GitHub runs
 
 ```
 src/content/docs/
-├─ index.mdx                    home page
-├─ cryptography/                section 1
-│  ├─ index.md                  section overview
-│  ├─ foundations/              collapsible group
-│  └─ signatures/
-│     ├─ schnorr.mdx
-│     └─ aggregate/             nested collapsible group
-└─ formal-verification/         section 2
-   └─ lean-basics/
-public/diagrams/                Excalidraw exports (SVG)
-src/components/Figure.astro     <Figure> for diagrams
-astro.config.mjs                sections, sidebar groups, site settings
+├─ index.mdx                       home page
+├─ cryptography/                   section
+│  ├─ index.md                     section overview
+│  ├─ foundations/  commitments/   collapsible groups
+│  └─ signatures/aggregate/        nested collapsible group
+├─ abstract-algebra/               section
+│  └─ structures/  group.md  field.md
+└─ formal-verification/            section
+   ├─ lean-basics/
+   └─ verified-crypto/
+src/sections.mjs                   sections + sidebar groups (one place)
+src/styles/custom.css              fonts, colours, layout
+src/components/Figure.astro        <Figure> for diagrams
+public/diagrams/                   Excalidraw exports (SVG)
 ```
 
 ## Writing a lesson
 
-Create a `.md` file (or `.mdx` if you need components) in the right folder:
+Copy a page from the same folder and edit it. Every page has this shape:
 
 ```md
 ---
 title: Pedersen commitments
-description: Perfectly hiding, computationally binding.
+description: Shown as the subtitle under the title.
 sidebar:
   order: 3          # optional: position within its group
 ---
@@ -47,17 +49,31 @@ sidebar:
 Inline math $C = g^m h^r$ and display math:
 
 $$
-\Pr[\mathcal{A} \text{ wins}] \le \mathsf{negl}(\lambda)
+\Pr[\mathcal{A} \text{ wins}] \le \negl(\lambda)
 $$
 
-:::note[Definition]
-Callouts: note, tip, caution, danger.
+:::note[Definition (Commitment)]
+…
 :::
 ```
 
+**Callout convention**
+
+| Write | Use it for |
+|---|---|
+| `:::note[Definition (…)]` | definitions |
+| `:::tip[Theorem (…)]` | theorems, lemmas, facts |
+| `:::caution[TODO]` | parts still to write |
+| `:::danger[…]` | pitfalls |
+
+**LaTeX shortcuts** (defined in `astro.config.mjs`, add your own there):
+`\sample` (← with $ on top, "sample uniformly"), `\F \Z \N \Q \R \G`
+(blackboard bold), `\negl`.
+Inside `$…$` a dollar sign can't be escaped — that's why `\sample` exists.
+
 Pages in an `autogenerate` folder appear in the sidebar automatically.
-New **groups** (a new folder that should get its own dropdown with a nice
-label) and new **sections** are added in `astro.config.mjs`.
+New **groups** (a folder that should get its own dropdown) and new
+**sections** are added in `src/sections.mjs`.
 
 ### Links between lessons
 

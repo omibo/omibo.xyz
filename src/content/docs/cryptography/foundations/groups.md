@@ -1,22 +1,27 @@
 ---
-title: Groups
-description: The cyclic groups used throughout these notes.
+title: Groups in cryptography
+description: Which groups we actually compute in, and why.
 sidebar:
   order: 1
 ---
 
-A **group** $(\mathbb{G}, \cdot)$ is a set with an associative operation, an
-identity element $1$, and an inverse for every element.
+The definition of a group lives in
+[Abstract Algebra → Group](../../../abstract-algebra/structures/group/). This
+page is about the groups cryptographers pick.
 
-A group is **cyclic** if a single element $g$ generates it:
+## What we want from a group
 
-$$
-\mathbb{G} = \langle g \rangle = \{\, g^0, g^1, \dots, g^{q-1} \,\}.
-$$
+- Prime order $q$, so every non-identity element generates $\G$.
+- Fast group operation and compact element encoding.
+- A [discrete log](../discrete-log/) problem that is hard.
 
-When $|\mathbb{G}| = q$ is prime, every element except $1$ is a generator, and
-exponents live naturally in $\mathbb{Z}_q$:
+## Common choices
 
-$$
-g^{a} \cdot g^{b} = g^{(a + b) \bmod q}.
-$$
+| Group | Elements | Notes |
+|---|---|---|
+| $\Z_p^{*}$ subgroup | integers mod $p$ | large $p$ (≥ 2048 bits) needed |
+| Elliptic curve $E(\F_p)$ | points $(x, y)$ | ~256-bit keys for 128-bit security |
+
+:::caution[TODO]
+Add: why $\Z_p^*$ itself is a bad choice (Pohlig–Hellman), and cofactors on curves.
+:::

@@ -1,17 +1,25 @@
 ---
 title: Cryptography
-description: Overview of the cryptography notes.
+description: Primitives and protocols, built up from the algebra underneath them.
 sidebar:
   label: Overview
 ---
 
-These notes build up from the algebra that modern cryptography runs on to the
-protocols built on top of it.
+These notes start from the assumptions everything rests on and work up to
+the protocols built on top of them.
 
-- **Foundations** — groups, the discrete logarithm problem, and the assumptions
-  everything else relies on.
-- **Signatures** — Schnorr signatures first, then signatures that aggregate.
+- **Foundations** — the groups we compute in, hardness assumptions, hash functions.
+- **Commitments** — binding a value now, revealing it later.
+- **Signatures** — Schnorr first, then signatures that aggregate.
 
-Throughout, $\mathbb{G}$ is a cyclic group of prime order $q$ with generator
-$g$, and $x \xleftarrow{\$} \mathbb{Z}_q$ means "sample $x$ uniformly from
-$\mathbb{Z}_q$".
+For the underlying definitions (groups, fields, …) see
+[Abstract Algebra](../abstract-algebra/).
+
+## Notation
+
+| | |
+|---|---|
+| $\G = \langle g \rangle$ | a cyclic group of prime order $q$ with generator $g$ |
+| $x \sample \Z_q$ | sample $x$ uniformly at random from $\Z_q$ |
+| $\lambda$ | the security parameter |
+| $\negl(\lambda)$ | a negligible function of $\lambda$ |

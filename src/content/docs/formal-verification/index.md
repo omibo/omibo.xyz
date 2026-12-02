@@ -1,12 +1,12 @@
 ---
 title: Formal Verification
-description: Overview of the formal verification notes.
+description: Machine-checked proofs, mostly in Lean 4.
 sidebar:
   label: Overview
 ---
 
-Machine-checked proofs, mostly in [Lean 4](https://lean-lang.org/).
+- **Lean 4 basics** — types and terms, then tactics.
+- **Verified cryptography** — machine-checked versions of results from
+  [Cryptography](../cryptography/).
 
-- **Lean 4 basics** — types, terms, and tactics.
-- Later: proofs about the cryptographic constructions from the
-  [Cryptography](../cryptography/) section.
+Code blocks tagged `lean` get Lean syntax highlighting.

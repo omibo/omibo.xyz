@@ -11,8 +11,8 @@ once the verifier's randomness is replaced by a hash.
 
 ## Setup
 
-Let $\mathbb{G} = \langle g \rangle$ have prime order $q$. The secret key is
-$x \xleftarrow{\$} \mathbb{Z}_q$ and the public key is $X = g^{x}$.
+Let $\G = \langle g \rangle$ have prime order $q$. The secret key is
+$x \sample \Z_q$ and the public key is $X = g^{x}$.
 
 ## The identification protocol
 
@@ -23,8 +23,8 @@ $x \xleftarrow{\$} \mathbb{Z}_q$ and the public key is $X = g^{x}$.
   width="560px"
 />
 
-1. The prover samples $r \xleftarrow{\$} \mathbb{Z}_q$ and sends $R = g^{r}$.
-2. The verifier sends a random challenge $c \in \mathbb{Z}_q$.
+1. The prover samples $r \sample \Z_q$ and sends $R = g^{r}$.
+2. The verifier sends a random challenge $c \in \Z_q$.
 3. The prover answers $s = r + c\,x \bmod q$.
 
 The verifier accepts if and only if
@@ -51,8 +51,8 @@ needed.
 
 ## In Lean
 
-The verification equation is a one-line statement you can later prove
-formally (see [Formal Verification](../../../formal-verification/)):
+The verification equation is a one-line statement; its proof is in
+[Formal Verification → Schnorr correctness](../../../formal-verification/verified-crypto/schnorr-correctness/).
 
 ```lean
 theorem schnorr_correct {G : Type*} [Monoid G]

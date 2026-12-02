@@ -1,0 +1,18 @@
+---
+// Page title, with the frontmatter `description` shown underneath as a subtitle.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { description } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default />
+{description && <p class="page-subtitle">{description}</p>}
+
+<style>
+  .page-subtitle {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-lg);
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+</style>
