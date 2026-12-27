@@ -19,6 +19,7 @@ export const sections = [
     link: '/abstract-algebra/',
     items: [
       'abstract-algebra',
+      group('Preliminaries', 'abstract-algebra/preliminaries'),
       group('Group', 'abstract-algebra/group'),
       group('Ring', 'abstract-algebra/ring'),
       group('Integral Domain', 'abstract-algebra/integral-domain'),
