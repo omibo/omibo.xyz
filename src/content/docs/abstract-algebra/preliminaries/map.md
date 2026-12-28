@@ -2,7 +2,7 @@
 title: Map
 description: Functions between sets, and when they are one-to-one, onto, or both.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 ## Motivation
